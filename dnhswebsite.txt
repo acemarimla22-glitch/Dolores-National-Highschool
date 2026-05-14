@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dolores National High School</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800;900&amp;family=Source+Sans+3:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    html, body { height: 100%; margin: 0; }
+    * { box-sizing: border-box; }
+    .font-heading { font-family: 'Playfair Display', Georgia, serif; }
+    .font-body { font-family: 'Source Sans 3', 'Segoe UI', sans-serif; }
+
+    .hero-bg {
+      background: url('https://via.placeholder.com/1200x520/1a3a2a/f0c040?text=School+Background') center/cover no-repeat;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: rgba(26,58,42,0.7);
+      pointer-events: none;
+    }
+
+
+    .logo-placeholder {
+      width: 120px; height: 120px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #f0c040 0%, #d4a017 100%);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 0 0 4px rgba(255,255,255,0.2), 0 8px 32px rgba(0,0,0,0.3);
+      overflow: hidden;
+    }
+    .logo-placeholder img {
+      width: 100%; height: 100%; object-fit: cover;
+    }
+
+    .school-bg-placeholder {
+      position: absolute; inset: 0;
+      opacity: 0.06;
+      background:
+        radial-gradient(circle at 20% 80%, rgba(255,255,255,0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(255,255,255,0.08) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    .nav-link { transition: all 0.3s ease; position: relative; }
+    .nav-link::after {
+      content: ''; position: absolute; bottom: -2px; left: 0; width: 0; height: 2px;
+      background: #f0c040; transition: width 0.3s ease;
+    }
+    .nav-link:hover::after { width: 100%; }
+    .nav-link:hover { color: #f0c040; }
+
+    .card-hover { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+    .card-hover:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.15); }
+
+    .fade-in { animation: fadeIn 0.8s ease forwards; opacity: 0; }
+    .fade-in-delay-1 { animation-delay: 0.2s; }
+    .fade-in-delay-2 { animation-delay: 0.4s; }
+    .fade-in-delay-3 { animation-delay: 0.6s; }
+    @keyframes fadeIn { to { opacity: 1; transform: translateY(0); } from { opacity: 0; transform: translateY(20px); } }
+
+    .stat-card { backdrop-filter: blur(10px); background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12); }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full font-body" style="background-color: #f4f1eb;">
+  <div id="app-wrapper" class="w-full h-full overflow-auto" style="background-color: #f4f1eb;">
+   <!-- Navigation -->
+   <nav id="navbar" class="w-full fixed top-0 z-50 transition-all duration-300" style="background: rgba(26,58,42,0.95); backdrop-filter: blur(8px);">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+     <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-full flex items-center justify-center overflow-hidden" style="background: linear-gradient(135deg, #f0c040, #d4a017);">
+       <img src="image/logo.jpg" alt="School Logo" loading="lazy" style="width:100%;height:100%;object-fit:cover;" onerror="console.error('Logo failed to load:', this.src); this.style.background='#f0c040'; this.alt='Logo Unavailable';">
+      </div><span id="nav-name" class="font-heading text-white font-bold text-sm tracking-wide">DNHS</span>
+     </div>
+     <div class="hidden md:flex items-center gap-6">
+      <a href="#home" class="nav-link text-white text-sm font-medium tracking-wide">Home</a> <a href="#about" class="nav-link text-white text-sm font-medium tracking-wide">About</a> <a href="#contact" class="nav-link text-white text-sm font-medium tracking-wide">Contact</a>
+     </div>
+    </div>
+   </nav><!-- Hero Section -->
+   <header id="home" class="hero-bg w-full relative" style="min-height: 520px; padding: 100px 20px 60px;">
+    <div class="school-bg-placeholder"></div>
+    <div class="relative z-10 max-w-4xl mx-auto text-center flex flex-col items-center gap-6">
+     <!-- Logo -->
+     <div class="logo-placeholder fade-in">
+      <img src="image/logo.jpg" alt="School Logo" loading="lazy" onerror="console.error('Logo failed to load:', this.src); this.style.background='#f0c040'; this.alt='School Logo Unavailable';">
+     </div><!-- School Name -->
+     <div class="fade-in fade-in-delay-1">
+      <p class="text-xs tracking-[0.35em] uppercase mb-2" style="color: #f0c040;">Republic of the Philippines • Department of Education</p>
+      <h1 id="hero-school-name" class="font-heading text-white font-900 text-4xl md:text-5xl lg:text-6xl leading-tight">Dolores National<br>
+        High School</h1>
+     </div><!-- School ID -->
+     <div class="fade-in fade-in-delay-2 flex items-center gap-2 px-5 py-2 rounded-full" style="background: rgba(240,192,64,0.15); border: 1px solid rgba(240,192,64,0.3);">
+      <i data-lucide="shield-check" style="width:16px;height:16px;color:#f0c040;"></i> <span class="text-sm font-semibold tracking-widest" style="color:#f0c040;">School ID: <span id="hero-school-id">300888</span></span>
+     </div><!-- Motto -->
+     <p id="hero-motto" class="fade-in fade-in-delay-3 text-white/70 text-lg font-light italic max-w-lg">"Nurturing Minds, Building Futures"</p><!-- Stats -->
+     <div class="fade-in fade-in-delay-3 flex flex-wrap justify-center gap-4 mt-4">
+      <div class="stat-card rounded-xl px-6 py-3 text-center">
+       <p class="text-2xl font-bold text-white font-heading">1,200+</p>
+       <p class="text-xs text-white/50 uppercase tracking-wider">Students</p>
+      </div>
+      <div class="stat-card rounded-xl px-6 py-3 text-center">
+       <p class="text-2xl font-bold text-white font-heading">85+</p>
+       <p class="text-xs text-white/50 uppercase tracking-wider">Faculty</p>
+      </div>
+      <div class="stat-card rounded-xl px-6 py-3 text-center">
+       <p class="text-2xl font-bold text-white font-heading">30+</p>
+       <p class="text-xs text-white/50 uppercase tracking-wider">Years</p>
+      </div>
+     </div>
+    </div><!-- Wave divider -->
+    <div class="absolute bottom-0 left-0 w-full overflow-hidden" style="height:60px;">
+     <svg viewbox="0 0 1200 60" preserveaspectratio="none" style="width:100%;height:100%;display:block;">
+      <path d="M0,30 C200,60 400,0 600,30 C800,60 1000,0 1200,30 L1200,60 L0,60 Z" fill="#f4f1eb" />
+     </svg>
+    </div>
+   </header><!-- About Section -->
+   <section id="about" class="w-full py-16 px-4">
+    <div class="max-w-5xl mx-auto">
+     <div class="text-center mb-12">
+      <p class="text-xs tracking-[0.3em] uppercase font-semibold mb-2" style="color:#2d5a3f;">About Us</p>
+      <h2 class="font-heading text-3xl md:text-4xl font-bold" style="color:#1a3a2a;">Our School Community</h2>
+     </div>
+     <div class="grid md:grid-cols-3 gap-6">
+      <div class="card-hover bg-white rounded-2xl p-8 text-center shadow-sm">
+       <div class="w-14 h-14 rounded-xl mx-auto mb-4 flex items-center justify-center text-4xl" style="background:#e8f5e9;">
+        🎯
+       </div>
+       <h3 class="font-heading font-bold text-lg mb-2" style="color:#1a3a2a;">Our Mission</h3>
+       <p class="text-sm leading-relaxed" style="color:#5a6b5e;">To provide quality education that empowers students to become responsible, productive, and globally competitive citizens.</p>
+      </div>
+      <div class="card-hover bg-white rounded-2xl p-8 text-center shadow-sm">
+       <div class="w-14 h-14 rounded-xl mx-auto mb-4 flex items-center justify-center text-4xl" style="background:#fff8e1;">
+        👁️
+       </div>
+       <h3 class="font-heading font-bold text-lg mb-2" style="color:#1a3a2a;">Our Vision</h3>
+       <p class="text-sm leading-relaxed" style="color:#5a6b5e;">A center of academic excellence fostering holistic development and lifelong learning in a nurturing environment.</p>
+      </div>
+      <div class="card-hover bg-white rounded-2xl p-8 text-center shadow-sm">
+       <div class="w-14 h-14 rounded-xl mx-auto mb-4 flex items-center justify-center text-4xl" style="background:#e8f5e9;">
+        ❤️
+       </div>
+       <h3 class="font-heading font-bold text-lg mb-2" style="color:#1a3a2a;">Core Values</h3>
+       <p class="text-sm leading-relaxed" style="color:#5a6b5e;">Integrity, excellence, respect, and service — the pillars that guide our school community every day.</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- Completion and Graduation Gallery -->
+   <section id="gallery" class="w-full py-16 px-4" style="background-color: #f9f7f3;">
+    <div class="max-w-6xl mx-auto">
+     <div class="text-center mb-12">
+      <h2 class="font-heading text-3xl md:text-4xl font-bold" style="color:#1a3a2a;">Completion and Graduation</h2>
+     </div>
+     <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+      <div class="rounded-lg overflow-hidden shadow-md h-64 w-full bg-gray-200"><img src="image/picture1.jpg" alt="Graduation ceremony" loading="lazy" class="w-full h-full object-cover" onerror="console.error('Image failed to load:', this.src); this.style.background='linear-gradient(135deg, #2d5a3f, #1a3a2a)'; this.alt='Image unavailable';">
+      </div>
+      <div class="rounded-lg overflow-hidden shadow-md h-64 w-full bg-gray-200"><img src="image/picture2.jpg" alt="School events" loading="lazy" class="w-full h-full object-cover" onerror="console.error('Image failed to load:', this.src); this.style.background='linear-gradient(135deg, #2d5a3f, #1a3a2a)'; this.alt='Image unavailable';">
+      </div>
+      <div class="rounded-lg overflow-hidden shadow-md h-64 w-full bg-gray-200"><img src="image/picture3.jpg" loading="lazy" class="w-full h-full object-cover" onerror="console.error('Image failed to load:', this.src); this.style.background='linear-gradient(135deg, #2d5a3f, #1a3a2a)'; this.alt='Image unavailable';">
+      </div>
+     </div>
+    </div>
+   </section><!-- Contact -->
+   <section id="contact" class="w-full py-16 px-4">
+    <div class="max-w-3xl mx-auto text-center">
+     <p class="text-xs tracking-[0.3em] uppercase font-semibold mb-2" style="color:#2d5a3f;">Get In Touch</p>
+     <h2 class="font-heading text-3xl md:text-4xl font-bold mb-8" style="color:#1a3a2a;">Contact Us</h2>
+     <div class="flex flex-wrap justify-center gap-8">
+      <div class="flex items-center gap-3">
+       <div class="w-10 h-10 rounded-full flex items-center justify-center text-lg" style="background:#e8f5e9;">
+        📍
+       </div><span class="text-sm" style="color:#5a6b5e;">Dolores, Magalang Pampanga</span>
+      </div>
+      <div class="flex items-center gap-3">
+       <div class="w-10 h-10 rounded-full flex items-center justify-center text-lg" style="background:#e8f5e9;">
+        📞
+       </div><span class="text-sm" style="color:#5a6b5e;">(055) 123-4567</span>
+      </div>
+      <div class="flex items-center gap-3">
+       <div class="w-10 h-10 rounded-full flex items-center justify-center text-lg" style="background:#e8f5e9;">
+        ✉️
+       </div><span class="text-sm" style="color:#5a6b5e;">elma.francisco001@deped.gov.ph</span>
+      </div>
+     </div>
+    </div>
+   </section><!-- Footer -->
+   <footer class="w-full py-6 px-4 text-center" style="background:#0f2a1c;">
+    <p class="text-white/40 text-xs">© 2024 Dolores National High School. All rights reserved. School ID: <span id="footer-school-id">300888</span></p>
+   </footer>
+  </div>
+  <script>
+    const defaultConfig = {
+      school_name: 'Dolores National High School',
+      school_id: '300888',
+      school_motto: 'Nurturing Minds, Building Futures',
+      background_color: '#f4f1eb',
+      surface_color: '#ffffff',
+      text_color: '#1a3a2a',
+      primary_action: '#2d5a3f',
+      secondary_action: '#f0c040',
+      font_family: 'Playfair Display',
+      font_size: 16
+    };
+
+    async function initApp() {
+      await window.elementSdk.init({
+        defaultConfig,
+        onConfigChange: async (config) => {
+          const c = { ...defaultConfig, ...config };
+
+          // Text content
+          const parts = c.school_name.split(' ');
+          const mid = Math.ceil(parts.length / 2);
+          document.getElementById('hero-school-name').innerHTML = parts.slice(0, mid).join(' ') + '<br>' + parts.slice(mid).join(' ');
+          document.getElementById('hero-school-id').textContent = c.school_id;
+          document.getElementById('footer-school-id').textContent = c.school_id;
+          document.getElementById('hero-motto').textContent = `"${c.school_motto}"`;
+
+          // Colors
+          const bg = c.background_color;
+          const surface = c.surface_color;
+          const text = c.text_color;
+          const primary = c.primary_action;
+          const accent = c.secondary_action;
+
+          document.getElementById('app-wrapper').style.backgroundColor = bg;
+          document.querySelectorAll('.card-hover').forEach(el => el.style.backgroundColor = surface);
+          document.querySelectorAll('.font-heading').forEach(el => {
+            if (!el.closest('.hero-bg') && !el.closest('[style*="background:#1a3a2a"]') && !el.classList.contains('text-white')) {
+              el.style.color = text;
+            }
+          });
+
+          // Fonts
+          const ff = c.font_family || defaultConfig.font_family;
+          const bs = c.font_size || defaultConfig.font_size;
+          document.querySelectorAll('.font-heading').forEach(el => {
+            el.style.fontFamily = `${ff}, Georgia, serif`;
+          });
+          document.getElementById('hero-school-name').style.fontSize = `${bs * 3}px`;
+          document.getElementById('hero-motto').style.fontSize = `${bs * 1.1}px`;
+
+          // Wave fill
+          document.querySelector('.hero-bg svg path').setAttribute('fill', bg);
+        },
+        mapToCapabilities: (config) => {
+          const c = { ...defaultConfig, ...config };
+          const mkColor = (key) => ({
+            get: () => c[key] || defaultConfig[key],
+            set: (v) => { c[key] = v; window.elementSdk.setConfig({ [key]: v }); }
+          });
+          return {
+            recolorables: [
+              mkColor('background_color'),
+              mkColor('surface_color'),
+              mkColor('text_color'),
+              mkColor('primary_action'),
+              mkColor('secondary_action')
+            ],
+            borderables: [],
+            fontEditable: {
+              get: () => c.font_family || defaultConfig.font_family,
+              set: (v) => { c.font_family = v; window.elementSdk.setConfig({ font_family: v }); }
+            },
+            fontSizeable: {
+              get: () => c.font_size || defaultConfig.font_size,
+              set: (v) => { c.font_size = v; window.elementSdk.setConfig({ font_size: v }); }
+            }
+          };
+        },
+        mapToEditPanelValues: (config) => {
+          const c = { ...defaultConfig, ...config };
+          return new Map([
+            ['school_name', c.school_name],
+            ['school_id', c.school_id],
+            ['school_motto', c.school_motto]
+          ]);
+        }
+      });
+
+      lucide.createIcons();
+    }
+
+    initApp();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9fb666c3a7479891',t:'MTc3ODcyNDk5Mi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
